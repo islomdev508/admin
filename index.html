@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Yangiliklari</title>
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Sarlavha va navigatsiya */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-link {
+            background-color: #e74c3c;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .admin-link:hover {
+            background-color: #c0392b;
+        }
+
+        /* Asosiy kontent */
+        main {
+            padding: 30px 0;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            color: #2c3e50;
+        }
+
+        /* Yangiliklar kartalari */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-image {
+            height: 200px;
+            width: 100%;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-category {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .news-date {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .news-excerpt {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: #2980b9;
+        }
+
+        /* Yangiliklar yo'q bo'lsa */
+        .no-news {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .no-news i {
+            font-size: 60px;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            color: #95a5a6;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Modal oynasi (to'liq yangilikni ko'rish) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background-color: #3498db;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 70px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .modal-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+
+        .modal-body {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #34495e;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        /* Filterlar */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        /* Responsive dizayn */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+    <!-- Font Awesome ikonkalari -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sarlavha qismi -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                    <span>Maktab Yangiliklari</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-filter="all">Barchasi</a></li>
+                        <li><a href="#" data-filter="sport">Sport</a></li>
+                        <li><a href="#" data-filter="musobaqa">Musobaqalar</a></li>
+                        <li><a href="#" data-filter="tadbir">Tadbirlar</a></li>
+                        <li><a href="admin.html" class="admin-link">ADMIN</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy kontent -->
+    <main class="container">
+        <h1 class="page-title">Oxirgi Yangiliklar</h1>
+
+        <!-- Filter tugmalari -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Barchasi</button>
+            <button class="filter-btn" data-filter="sport">Sport</button>
+            <button class="filter-btn" data-filter="musobaqa">Musobaqalar</button>
+            <button class="filter-btn" data-filter="tadbir">Tadbirlar</button>
+            <button class="filter-btn" data-filter="dars">Dars jarayoni</button>
+        </div>
+
+        <!-- Yangiliklar ro'yxati -->
+        <div id="news-container" class="news-grid">
+            <!-- Yangiliklar JavaScript orqali yuklanadi -->
+        </div>
+
+        <!-- Yangiliklar yo'q bo'lsa -->
+        <div id="no-news-message" class="no-news" style="display: none;">
+            <i class="fas fa-newspaper"></i>
+            <h2>Hozircha yangiliklar yo'q</h2>
+            <p>Bu bo'limda hali hech qanday yangilik joylanmagan. Tez orada yangilanishlar kutilmoqda.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-school"></i> Maktab Yangiliklari
+            </div>
+            <p>Barcha huquqlar himoyalangan © <span id="current-year">2023</span></p>
+            <p class="copyright">Maktab hayotidagi eng so'nggi yangiliklarni kuzatib boring</p>
+        </div>
+    </footer>
+
+    <!-- Yangilikni ko'rish modali -->
+    <div id="news-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-image">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <h2 class="modal-title">Yangilik sarlavhasi</h2>
+            <div class="modal-meta">
+                <span class="modal-category">Kategoriya</span>
+                <span class="modal-date">Sana</span>
+            </div>
+            <div class="modal-body">
+                <p>Yangilikning to'liq matni bu yerda ko'rinadi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript kodlari -->
+    <script>
+        // Mahalliy saqlashdan yangiliklarni olish
+        let allNews = JSON.parse(localStorage.getItem('schoolNews')) || [];
+
+        // Agar mahalliy saqlashda yangiliklar yo'q bo'lsa, namuna yangiliklar qo'shamiz
+        if (allNews.length === 0) {
+            allNews = [
+                {
+                    id: 1,
+                    title: "Maktabimizda sport kuni bo'lib o'tdi",
+                    content: "<p>Maktabimizda har yili o'tkazib kelinayotgan sport kuni muvaffaqiyatli o'tdi. O'quvchilar o'rtasida turli sport musobaqalari bo'lib o'tdi. Futbol, voleybol, stafet poygasi kabi musobaqalarda o'quvchilar o'z qobiliyatlarini namoyish etdilar.</p><p>Sport kuni nafaqat jismoniy tarbiyaga, balki jamoa ruhini mustahkamlashga ham xizmat qildi. G'alaba qozongan jamoalar sovg'alar bilan taqdirlandilar.</p>",
+                    category: "sport",
+                    date: "2023-10-15",
+                    author: "Jismoniy tarbiya o'qituvchisi",
+                    image: "sport"
+                },
+                {
+                    id: 2,
+                    title: "Matematika olimpiadasi g'oliblari e'lon qilindi",
+                    content: "<p>Shahar bo'yicha o'tkazilgan matematika olimpiadasida maktabimiz o'quvchilari ajoyib natijalarga erishdilar. 10-sinf o'quvchisi Azizjon Ismoilov birinchi o'rinni egalladi va respublika bosqichiga yo'llanma oldi.</p><p>Olimpiada ishtirokchilari murakkab matematik masalalarni yechishda o'z bilimlarini sinab ko'rdilar. Maktabimizdan jami 5 ta o'quvchi olimpiadada ishtirok etdi, ulardan 3 nafati sovrindor bo'ldi.</p>",
+                    category: "musobaqa",
+                    date: "2023-10-10",
+                    author: "Matematika o'qituvchisi",
+                    image: "musobaqa"
+                },
+                {
+                    id: 3,
+                    title: "Yangi o'quv yilining ochilish marosimi",
+                    content: "<p>1-sentyabr kuni maktabimizda yangi o'quv yilining ochilish marosimi bo'lib o'tdi. Marosimda barcha sinf o'quvchilari, o'qituvchilar va ota-onalar ishtirok etdilar.</p><p>Maktab direktori yangi o'quv yilidagi maqsadlar va rejalar haqida gapirdi. Birinchi sinfga kirgan bolalarga sovg'alar taqdim etildi. Marosim an'anaviy 'Birinchi qo'ng'iroq' chalinishi bilan yakunlandi.</p>",
+                    category: "tadbir",
+                    date: "2023-09-01",
+                    author: "Maktab ma'muriyati",
+                    image: "tadbir"
+                },
+                {
+                    id: 4,
+                    title: "Darslarda interfaol metodlardan foydalanish",
+                    content: "<p>Maktabimiz o'qituvchilari yangi pedagogik texnologiyalar bo'yicha malaka oshirish kurslarida qatnashdilar. Kurslarda darslarni interfaol usullar bilan o'tish, zamonaviy texnologiyalardan foydalanish bo'yicha bilimlar oshirildi.</p><p>Natijada o'qituvchilar dars jarayonida yangi metodlarni qo'llay boshladilar. Bu esa o'quvchilarning darslarga qiziqishini oshirdi va bilim olish samaradorligini yaxshiladi.</p>",
+                    category: "dars",
+                    date: "2023-10-05",
+                    author: "Metodist",
+                    image: "dars"
+                }
+            ];
+            localStorage.setItem('schoolNews', JSON.stringify(allNews));
+        }
+
+        // DOM elementlari
+        const newsContainer = document.getElementById('news-container');
+        const noNewsMessage = document.getElementById('no-news-message');
+        const modal = document.getElementById('news-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const navLinks = document.querySelectorAll('nav a');
+
+        // Joriy yilni ko'rsatish
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Yangiliklarni ekranga chiqarish
+        function displayNews(newsArray) {
+            newsContainer.innerHTML = '';
+
+            if (newsArray.length === 0) {
+                noNewsMessage.style.display = 'block';
+                return;
+            }
+
+            noNewsMessage.style.display = 'none';
+
+            newsArray.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                newsCard.dataset.category = news.category;
+                newsCard.dataset.id = news.id;
+
+                // Ikonga kategoriya bo'yicha
+                let iconClass = 'fas fa-newspaper';
+                let categoryText = 'Yangilik';
+
+                switch (news.category) {
+                    case 'sport':
+                        iconClass = 'fas fa-futbol';
+                        categoryText = 'Sport';
+                        break;
+                    case 'musobaqa':
+                        iconClass = 'fas fa-trophy';
+                        categoryText = 'Musobaqa';
+                        break;
+                    case 'tadbir':
+                        iconClass = 'fas fa-calendar-alt';
+                        categoryText = 'Tadbir';
+                        break;
+                    case 'dars':
+                        iconClass = 'fas fa-chalkboard-teacher';
+                        categoryText = 'Dars jarayoni';
+                        break;
+                }
+
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">${categoryText}</span>
+                        <h3 class="news-title">${news.title}</h3>
+                        <div class="news-date">${formatDate(news.date)} | ${news.author}</div>
+                        <p class="news-excerpt">${news.content.substring(0, 150)}...</p>
+                        <a href="#" class="read-more" data-id="${news.id}">Batafsil o'qish</a>
+                    </div>
+                `;
+
+                newsContainer.appendChild(newsCard);
+            });
+
+            // Batafsil o'qish tugmalariga hodisa qo'shish
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const newsId = parseInt(this.dataset.id);
+                    showNewsDetails(newsId);
+                });
+            });
+        }
+
+        // Sana formatlash
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const date = new Date(dateString);
+            return date.toLocaleDateString('uz-UZ', options);
+        }
+
+        // Modalda yangilikni ko'rsatish
+        function showNewsDetails(newsId) {
+            const news = allNews.find(item => item.id === newsId);
+            if (!news) return;
+
+            // Modal elementlari
+            const modalTitle = document.querySelector('.modal-title');
+            const modalImage = document.querySelector('.modal-image i');
+            const modalCategory = document.querySelector('.modal-category');
+            const modalDate = document.querySelector('.modal-date');
+            const modalBody = document.querySelector('.modal-body');
+
+            // Ikonga kategoriya bo'yicha
+            let iconClass = 'fas fa-newspaper';
+            let categoryText = 'Yangilik';
+
+            switch (news.category) {
+                case 'sport':
+                    iconClass = 'fas fa-futbol';
+                    categoryText = 'Sport';
+                    break;
+                case 'musobaqa':
+                    iconClass = 'fas fa-trophy';
+                    categoryText = 'Musobaqa';
+                    break;
+                case 'tadbir':
+                    iconClass = 'fas fa-calendar-alt';
+                    categoryText = 'Tadbir';
+                    break;
+                case 'dars':
+                    iconClass = 'fas fa-chalkboard-teacher';
+                    categoryText = 'Dars jarayoni';
+                    break;
+            }
+
+            // Modalni to'ldirish
+            modalTitle.textContent = news.title;
+            modalImage.className = iconClass;
+            modalCategory.textContent = categoryText;
+            modalDate.textContent = formatDate(news.date) + ' | ' + news.author;
+            modalBody.innerHTML = news.content;
+
+            // Modalni ko'rsatish
+            modal.style.display = 'block';
+        }
+
+        // Filtrlash
+        function filterNews(category) {
+            if (category === 'all') {
+                displayNews(allNews);
+            } else {
+                const filteredNews = allNews.filter(news => news.category === category);
+                displayNews(filteredNews);
+            }
+
+            // Filter tugmalarini aktiv holatga keltirish
+            filterButtons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Navigatsiya linklarini aktiv holatga keltirish
+            navLinks.forEach(link => {
+                if (link.dataset.filter === category) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Hodisa qo'shishlar
+        // Filter tugmalari
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const category = this.dataset.filter;
+                filterNews(category);
+            });
+        });
+
+        // Navigatsiya linklari
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (this.dataset.filter) {
+                    e.preventDefault();
+                    const category = this.dataset.filter;
+                    filterNews(category);
+                }
+            });
+        });
+
+        // Modalni yopish
+        closeModal.addEventListener('click', function () {
+            modal.style.display = 'none';
+        });
+
+        // Modal tashqarisini bosganda yopish
+        window.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Dastlab barcha yangiliklarni ko'rsatish
+        displayNews(allNews);
+    </script>
+</body>
+
+</html>
